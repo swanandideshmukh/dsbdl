@@ -1,0 +1,57 @@
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+%matplotlib inline
+import seaborn as sns
+
+df = pd.read_csv('iris.csv')
+df
+
+df.shape
+df.columns
+df.dtypes
+df.info()
+df.isnull().sum()
+df.describe()
+
+sns.distplot(df['SepalLengthCm'])
+plt.show()
+
+sns.distplot(df['SepalWidthCm'])
+plt.show()
+
+sns.distplot(df['PetalLengthCm'])
+plt.show()
+
+sns.distplot(df['PetalWidthCm'])
+plt.show()
+
+plt.hist(df['SepalLengthCm'])
+plt.show()
+
+plt.hist(df['SepalWidthCm'])
+plt.show()
+
+plt.hist(df['PetalLengthCm'])
+plt.show()
+
+plt.hist(df['PetalWidthCm'])
+plt.show()
+
+sns.boxplot(df['SepalLengthCm'])
+plt.show()
+
+sns.boxplot(df['SepalWidthCm'])
+
+sns.boxplot(df['PetalLengthCm'])
+
+sns.boxplot(df['PetalWidthCm'])
+
+sns.boxplot(data=df, x=df['SepalLengthCm'], y=df['Species'])
+
+sns.boxplot(data=df, x=df['Species'], y=df['SepalWidthCm'])
+
+sns.boxplot(data=df, x=df['Species'], y=df['PetalWidthCm'])
+
+sns.boxplot(data=df, x=df['Species'], y=df['PetalLengthCm'])
+

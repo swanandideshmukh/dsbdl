@@ -1,0 +1,26 @@
+import pandas as pd
+import numpy as np
+
+df = pd.read_csv("/content/sample_data/StudentsPerformance.csv")
+df
+
+df.isnull().sum()
+df.dropna()
+
+math_score_mean = df["math score"].mean()
+df["math score"] = df["math score"].fillna(math_score_mean)
+df
+
+df.boxplot()
+
+newdf = df[df["math score"] > 30]
+newdf
+
+newdf.boxplot()
+df["math score"].plot(kind="kde")
+
+df["math score"] = df["math score"]*df["math score"]
+df["math score"].hist()
+
+
+

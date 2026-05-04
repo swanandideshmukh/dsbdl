@@ -1,0 +1,24 @@
+import pandas as pd
+import numpy as np
+
+df= pd.read_csv(“iris.csv”)
+df
+
+df.shape
+
+df.isnull().sum()
+
+df.dtypes
+
+df.info()
+
+df.drop(columns= ‘Id’, inpace= True)
+df
+
+np.min(df)
+np.max(df)
+df.quantile(0.25)
+df.quantile(0.50)
+df.quantile(0.75)
+
+

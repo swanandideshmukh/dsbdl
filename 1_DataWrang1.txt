@@ -1,0 +1,53 @@
+
+import pandas as pd
+import numpy as np
+import seaborn as sns
+import matplotlib.pyplot as plt
+from sklearn.preprocessing import LabelEncoder, MinMaxScaler
+
+df = sns.load_dataset('titanic')
+
+df.head()
+
+print("Shape:", df.shape)
+
+print("Columns:", df.columns)
+
+print("Size:", df.size)
+
+print("Dtypes:\n", df.dtypes)
+
+print("Missing Values:\n", df.isnull().sum())
+
+df.describe()
+
+df.info()
+
+df["deck"] = df["deck"].astype(str).replace('nan', 'unknown')
+
+df["age"] = df["age"].interpolate()
+print("Missing after fix:\n", df.isnull().sum())
+
+df.dtypes
+
+df["age"] = df["age"].astype('int64')
+
+print(df.dtypes)
+
+scaler = MinMaxScaler()
+df['age_normalized'] = scaler.fit_transform(df[['age']])
+df['fare_normalized'] = scaler.fit_transform(df[['fare']])
+
+print(df[['age', 'age_normalized', 'fare', 'fare_normalized']].head())
+
+quantitative_data = pd.get_dummies(df['embark_town'], prefix='Embarked')
+print(quantitative_data.head())
+
+df = df.join(quantitative_data)
+
+df.drop(['embark_town'], axis=1, inplace=True)
+
+le = LabelEncoder()
+df['sex_encoded'] = le.fit_transform(df['sex'])
+
+print(df.head())

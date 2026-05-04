@@ -1,0 +1,38 @@
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+%matplotlib inline
+import seaborn as sns
+
+df = pd.read_csv('train.csv')
+df
+
+df.shape
+df.columns
+df.dtypes
+df.info()
+df.isnull()
+df.isnull().sum()
+df.describe()
+
+sns.countplot(df['sex'])
+sns.countplot(df['survived'])
+df['sex'].value_counts().plot(kind = 'pie', autopct = '%.2f')
+
+df['survived'].value_counts().plot(kind = 'pie', autopct = '%.2f')
+
+sns.barplot(df['survived'], df['age'])
+
+sns.barplot(df['sex'], df['survived'])
+
+sns.barplot(df['sex'], df['age'], hue = df['survived'])
+
+sns.boxplot(df['sex'], df['age'])
+
+sns.boxplot(df['sex'], df['age'], df['survived'])
+
+pd.crosstab(df['sex'], df['survived'])
+
+sns.heatmap(pd.crosstab(df['sex'], df['survived']))
+
+sns.heatmap(pd.crosstab(df['age'], df['survived']))

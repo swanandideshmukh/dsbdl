@@ -1,0 +1,26 @@
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+%matplotlib inline
+import seaborn as sns
+
+df = pd.read_csv('train.csv')
+df
+
+sns.distplot(df['Age'])
+
+sns.distplot(df['Age'], bins=40)
+
+sns.distplot(df['Age'], bins=20, kde=False, rug=True)]
+
+sns.jointplot(x = df['Age'], y = df['Fare'], kind = 'scatter')
+
+sns.jointplot(x = df['Age'], y = df['Fare'], kind = 'hex')
+
+sns.pairplot(df)
+
+sns.barplot(x = df['Sex'], y = df['Fare'])
+
+sns.countplot(df['Pclass'])
+
+sns.distplot(df['Fare'], hist = True)
